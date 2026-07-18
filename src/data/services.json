@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ai",
+    "title": "AI integrations",
+    "blurb": "Voice agents, chat assistants, and LLM features that ship to production - not prototypes that die in a notebook.",
+    "deliverables": [
+      "Voice agents: telephony → STT → LLM → TTS",
+      "Chat assistants with streaming + tool calls",
+      "Function-calling into your existing APIs",
+      "Guardrails, evals, and human handoff"
+    ]
+  },
+  {
+    "id": "payments",
+    "title": "Payment systems",
+    "blurb": "Checkout flows, billing, and invoicing that users actually finish - with the edge cases handled.",
+    "deliverables": [
+      "Stripe integrations & checkout UX",
+      "Subscriptions, invoicing, dunning",
+      "Validated multi-step payment forms",
+      "Billing dashboards & reporting"
+    ]
+  },
+  {
+    "id": "saas",
+    "title": "SaaS development",
+    "blurb": "Full products from zero to deployed: frontend, backend, and everything operational in between.",
+    "deliverables": [
+      "React + TypeScript frontends",
+      "Node / Laravel APIs & data models",
+      "Realtime features over WebSockets",
+      "Admin panels, automations, analytics"
+    ]
+  }
+]

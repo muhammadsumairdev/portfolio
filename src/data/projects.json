@@ -1,0 +1,620 @@
+[
+  {
+    "slug": "aster",
+    "title": "Aster",
+    "tagline": "AI chat assistant",
+    "type": "demo",
+    "role": "Design + engineering",
+    "summary": "The UX layer of a modern AI product: word-by-word streaming, agentic tool-call steps, rich markdown with syntax-highlighted code - plus an optional bring-your-own-key mode that streams from a real model.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Motion",
+      "Zustand",
+      "react-markdown"
+    ],
+    "live": "https://ai-chat-assistant-iota-six.vercel.app",
+    "problem": "AI products are judged on conversation feel: does it stream, can you stop it, can you see what the agent is doing? Most portfolio demos fake a chat bubble and stop there. Aster treats the conversation surface as the product - streaming, interruption, tool-call transparency, and markdown fidelity all had to feel native.",
+    "built": [
+      "A unified response engine built as a single async generator - with no API key it streams keyword-matched mock answers and simulated agent steps; drop in an OpenAI key and the exact same consumer streams real server-sent events.",
+      "Agent steps, the signature: collapsible tool-call blocks - \"Searching the web…\", \"Running calculation…\" - whose spinners resolve to checkmarks before the answer streams in.",
+      "GitHub-flavored markdown with tables, blockquotes, and fenced code blocks with language labels and a copy button that morphs into a checkmark.",
+      "Conversations persisted through an API-shaped storage layer: auto-titled from the first message, searchable, renamable inline, exportable to Markdown.",
+      "Stop mid-stream, regenerate, edit-and-resend, a Fast / Balanced / Powerful model picker, and auto-scroll with a \"scroll to latest\" pill."
+    ],
+    "result": "A demo that reads like a shipped AI product. Because the engine is one abstraction, swapping mock streaming for a real model is a config change, not a rewrite - the same pattern I use for client AI integrations.",
+    "metrics": [
+      {
+        "value": "1",
+        "label": "engine for mock + real SSE streaming"
+      },
+      {
+        "value": "375px",
+        "label": "fully responsive floor"
+      },
+      {
+        "value": "0",
+        "label": "backend required"
+      }
+    ],
+    "images": [
+      {
+        "src": "/work/aster/agent-steps.webp",
+        "alt": "Aster showing collapsible agent tool-call steps resolving before the answer streams"
+      },
+      {
+        "src": "/work/aster/streaming.webp",
+        "alt": "Answer streaming word by word with a blinking caret"
+      },
+      {
+        "src": "/work/aster/code-blocks.webp",
+        "alt": "Syntax-highlighted code block with language label and copy button"
+      },
+      {
+        "src": "/work/aster/empty-state.webp",
+        "alt": "Designed empty state with suggested prompts"
+      },
+      {
+        "src": "/work/aster/mobile.webp",
+        "alt": "Aster on a 375px mobile viewport"
+      }
+    ]
+  },
+  {
+    "slug": "relay",
+    "title": "Relay",
+    "tagline": "Keyboard-first CRM",
+    "type": "demo",
+    "role": "Design + engineering",
+    "summary": "A fast, keyboard-first B2B CRM in the Linear / Attio family - ⌘K command palette at the core, drag-and-drop deal pipeline, dense data tables, and a live dashboard.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Zustand",
+      "dnd-kit",
+      "Recharts"
+    ],
+    "live": "https://relay-crm-cyan.vercel.app",
+    "problem": "CRMs get slow and mouse-bound as they grow. Relay bets on the opposite: every record reachable from the keyboard, sub-second interactions, and information density without clutter.",
+    "built": [
+      "A ⌘K command palette with instant fuzzy search across contacts, companies and deals, grouped results, and quick actions - fully keyboard-driven.",
+      "A dnd-kit kanban pipeline across five stages: column totals recompute live, positions persist, and stage changes log activities automatically.",
+      "A dense contacts table with sort, filter, column show/hide, bulk delete, client-side CSV export, pagination, and a right-side detail drawer with Overview / Activity / Notes / Tasks tabs.",
+      "A dashboard with count-up stat cards, a won-revenue area chart, a pipeline funnel, and a live activity feed - Recharts and dnd-kit are code-split out of the initial bundle.",
+      "Light / dark / system theming persisted with no flash on load, plus single-key shortcuts: c for new contact, / for search, Esc closes everything."
+    ],
+    "result": "Relay seeds itself with 60 contacts, 20 companies, 25 deals and 120 activities on first load, so it's alive within a second - and because the data layer is API-shaped, pointing it at a real backend is a one-file change.",
+    "metrics": [
+      {
+        "value": "⌘K",
+        "label": "command palette at the core"
+      },
+      {
+        "value": "225",
+        "label": "records seeded on first load"
+      },
+      {
+        "value": "5",
+        "label": "pipeline stages, drag-and-drop"
+      }
+    ],
+    "images": [
+      {
+        "src": "/work/relay/dashboard.webp",
+        "alt": "Relay dashboard with stat cards, revenue chart and pipeline funnel"
+      },
+      {
+        "src": "/work/relay/command-palette.webp",
+        "alt": "Command palette with fuzzy search across entities"
+      },
+      {
+        "src": "/work/relay/deals-kanban.webp",
+        "alt": "Drag-and-drop deals kanban across five stages"
+      },
+      {
+        "src": "/work/relay/contacts.webp",
+        "alt": "Dense contacts table with filters and detail drawer"
+      },
+      {
+        "src": "/work/relay/dashboard-dark.webp",
+        "alt": "Relay dashboard in dark mode"
+      }
+    ]
+  },
+  {
+    "slug": "oakline",
+    "title": "Oakline",
+    "tagline": "Furniture storefront",
+    "type": "demo",
+    "role": "Design + engineering",
+    "summary": "A premium furniture storefront built as a digital showroom - URL-synced filters, a texture-swatch material strip, a slide-over cart, and a 3-step checkout styled like Stripe Elements.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Zustand",
+      "react-hook-form",
+      "Zod"
+    ],
+    "live": "https://e-commerce-storefront-omega.vercel.app",
+    "problem": "Storefront work is won on the checkout: forms, validation, payment UX, and the thousand small states between \"add to cart\" and \"order placed\". Oakline is a complete shopping flow built to prove exactly that.",
+    "built": [
+      "Category, price, material and colour filters that sync to URL params - every filtered view is a shareable link - plus instant header search and four sort orders.",
+      "The signature material strip: shop filtering driven by real texture swatches (oak, walnut, linen, leather, bouclé) instead of text-only checkboxes.",
+      "A slide-over cart with quantity editing, line totals, a promo-code field (WELCOME10), and a free-shipping progress nudge.",
+      "A 3-step checkout - shipping → payment → review - validated end-to-end with react-hook-form + zod; the payment step auto-formats card numbers into 4-digit groups and masks expiry to MM/YY, styled like Stripe Elements.",
+      "Product pages with image galleries, variant selection, live stock badges, reviews, related products and a recently-viewed strip; wishlist persisted across sessions; orders saved with generated numbers (OAK-2419)."
+    ],
+    "result": "A storefront that feels premium from first paint, and a checkout flow I point at when bidding on payment-UX work.",
+    "metrics": [
+      {
+        "value": "3",
+        "label": "checkout steps, validated end-to-end"
+      },
+      {
+        "value": "24",
+        "label": "seeded products with galleries"
+      },
+      {
+        "value": "100%",
+        "label": "of filters shareable via URL"
+      }
+    ],
+    "images": [
+      {
+        "src": "/work/oakline/home.webp",
+        "alt": "Oakline home with oversized headline and hero product photo"
+      },
+      {
+        "src": "/work/oakline/shop.webp",
+        "alt": "Shop grid with material swatch filter strip"
+      },
+      {
+        "src": "/work/oakline/product.webp",
+        "alt": "Product page with gallery and sticky buy panel"
+      },
+      {
+        "src": "/work/oakline/cart-drawer.webp",
+        "alt": "Slide-over cart drawer with promo code field"
+      },
+      {
+        "src": "/work/oakline/checkout.webp",
+        "alt": "Checkout review step"
+      },
+      {
+        "src": "/work/oakline/order-confirmation.webp",
+        "alt": "Order confirmation with drawn checkmark"
+      }
+    ]
+  },
+  {
+    "slug": "trimly",
+    "title": "Trimly",
+    "tagline": "Two-sided booking SaaS",
+    "type": "demo",
+    "role": "Design + engineering",
+    "summary": "A two-sided booking product: a public site where clients book a cut in under a minute, and an admin dashboard where the shop runs its day - powered by a real slot-generation engine.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Recharts"
+    ],
+    "live": "https://trimly-omega-nine.vercel.app",
+    "problem": "Booking UIs are easy to fake with hard-coded time slots. The real problem is the calendar math: working hours, breaks, service durations, lead times, cancellations. Trimly computes availability instead of pretending to.",
+    "built": [
+      "A slot-generation engine that builds each barber's 30-minute grid from weekly working hours minus breaks, removes every start time a longer service would overlap, enforces a 2-hour minimum lead time, and frees slots when bookings are cancelled or marked no-show.",
+      "\"Any available\" mode that merges every barber's openings and resolves a chosen slot to the highest-rated free barber.",
+      "A booking wizard - service → barber → time → details → success - that a client can finish in under a minute.",
+      "An admin dashboard with a today view, a week calendar, booking management (complete / no-show / cancel), and a stats page with revenue charts.",
+      "The pure interval math ships with a runnable assertion-based self-check - one command, no test framework."
+    ],
+    "result": "Trimly mirrors the shape of a real field-services SaaS - the same book-a-slot problem I've solved in production client work, distilled into a public demo.",
+    "metrics": [
+      {
+        "value": "<1min",
+        "label": "public booking flow"
+      },
+      {
+        "value": "2h",
+        "label": "minimum lead time, enforced"
+      },
+      {
+        "value": "2",
+        "label": "products in one app: public + admin"
+      }
+    ],
+    "images": [
+      {
+        "src": "/work/trimly/landing.webp",
+        "alt": "Trimly public landing page"
+      },
+      {
+        "src": "/work/trimly/booking-time.webp",
+        "alt": "Time-slot picker computed from real availability"
+      },
+      {
+        "src": "/work/trimly/admin-today.webp",
+        "alt": "Admin today view with the day's bookings"
+      },
+      {
+        "src": "/work/trimly/admin-week.webp",
+        "alt": "Admin week calendar"
+      },
+      {
+        "src": "/work/trimly/success.webp",
+        "alt": "Booking success screen"
+      }
+    ]
+  },
+  {
+    "slug": "ledgerly",
+    "title": "Ledgerly",
+    "tagline": "Invoicing & billing",
+    "type": "demo",
+    "role": "Design + engineering",
+    "summary": "A crisp fintech invoicing tool: a two-pane editor where the document updates keystroke-by-keystroke, statuses with computed overdue, and a print stylesheet that turns the browser into a PDF generator.",
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Recharts"
+    ],
+    "live": "https://ledgerly-psi-two.vercel.app",
+    "problem": "Invoicing is unforgiving: the money math must be exact, the document must look professional on paper, and the workflow - draft, send, chase, get paid - has to be obvious. Ledgerly takes all three seriously, entirely in the browser.",
+    "built": [
+      "A two-pane editor, the signature: the invoice document re-renders keystroke-by-keystroke as you edit line items, discounts and per-line tax - and autosaves with a quiet \"Saved\" tick.",
+      "A dedicated print stylesheet that turns the browser's \"Save as PDF\" into a clean A4 invoice with zero app chrome.",
+      "Statuses - draft, sent, paid, and overdue computed automatically from due dates - with per-row actions: mark sent, record payment, duplicate, delete.",
+      "A dashboard with count-up stat cards, a six-month revenue bar chart, a status donut, and a recent-invoices feed.",
+      "Settings that drive the product: logo upload, invoice prefix with auto-numbering (LED-0043), default tax rate, and currency formatting via Intl.NumberFormat in tabular numerals."
+    ],
+    "result": "Prints a genuinely professional invoice from a browser tab. And a small confetti burst fires only when an overdue invoice finally gets paid - restraint is the point.",
+    "metrics": [
+      {
+        "value": "A4",
+        "label": "print-perfect PDF output"
+      },
+      {
+        "value": "28",
+        "label": "seeded invoices across every status"
+      },
+      {
+        "value": "live",
+        "label": "two-pane document preview"
+      }
+    ],
+    "images": [
+      {
+        "src": "/work/ledgerly/editor.webp",
+        "alt": "Two-pane invoice editor with live document preview"
+      },
+      {
+        "src": "/work/ledgerly/dashboard.webp",
+        "alt": "Ledgerly dashboard with revenue chart and status donut"
+      },
+      {
+        "src": "/work/ledgerly/preview.webp",
+        "alt": "Print-perfect invoice document preview"
+      },
+      {
+        "src": "/work/ledgerly/invoices.webp",
+        "alt": "Invoices list with status pills and filters"
+      },
+      {
+        "src": "/work/ledgerly/dashboard-dark.webp",
+        "alt": "Ledgerly dashboard in dark mode"
+      }
+    ]
+  },
+  {
+    "slug": "voice-agent",
+    "title": "AI Voice & Chat Agent",
+    "tagline": "Field-services SaaS · Aitechspire",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A production voice and text agent (OpenAI Realtime API) that talks to callers in natural language and autonomously creates customers, generates invoices and estimates, and schedules visits through tool calling.",
+    "stack": [
+      "Next.js",
+      "NestJS",
+      "OpenAI Realtime API",
+      "WebSockets",
+      "Tool calling"
+    ],
+    "problem": "A field-services SaaS was losing booking calls to voicemail after hours and at peak. They needed every call answered and turned into real records - customers, estimates, scheduled visits - without adding office staff.",
+    "built": [
+      "A realtime voice pipeline on the OpenAI Realtime API plus a parallel text-chat assistant sharing the same tool layer.",
+      "Autonomous actions via tool calling: create customers, generate invoices and estimates, and schedule visits directly in the platform.",
+      "Secure short-lived WebSocket tokens for the browser client, with per-tenant usage tracking and rate limits.",
+      "Guardrails and escalation so unclear or out-of-scope calls hand off cleanly."
+    ],
+    "result": "Inbound calls become customers, estimates and booked visits with no human in the loop - the agent is a first-class operator inside the SaaS.",
+    "metrics": [
+      {
+        "value": "24/7",
+        "label": "autonomous coverage"
+      },
+      {
+        "value": "Realtime",
+        "label": "voice + text, one tool layer"
+      },
+      {
+        "value": "Multi-tenant",
+        "label": "usage-tracked"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "automation-engine",
+    "title": "Sequence Automation Engine",
+    "tagline": "70+ triggers · Aitechspire",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A multi-step automation engine with 70+ trigger events driving SMS, email and push notifications, tagging, and chained automations with delayed execution - the customer-lifecycle backbone of the platform.",
+    "stack": [
+      "NestJS",
+      "Queues",
+      "SMS / Email / Push",
+      "WebSockets"
+    ],
+    "problem": "Every tenant wanted slightly different follow-ups - after a booking, a payment, a missed call. Hard-coding flows didn't scale; the product needed a configurable automation layer.",
+    "built": [
+      "An event system where 70+ product events become triggers, each with conditions, tagging and delayed execution.",
+      "Automation chaining so one sequence can enroll a customer into the next, with enrollment tracking.",
+      "Actions across SMS, email and push notifications, with tiered access control per plan.",
+      "Reliable queue-backed execution so bursts of events process without blocking the app."
+    ],
+    "result": "Onboarding, reminders and win-back messaging across the whole customer base run on the engine - configurable per tenant, no code changes.",
+    "metrics": [
+      {
+        "value": "70+",
+        "label": "trigger events"
+      },
+      {
+        "value": "3",
+        "label": "notification channels"
+      },
+      {
+        "value": "Tiered",
+        "label": "access control"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "saas-platform",
+    "title": "Business Management SaaS",
+    "tagline": "Multi-tenant platform · Aitechspire",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A multi-tenant business-management platform for the field-services industry - CRM, scheduling, invoicing and financial reporting - integrating QuickBooks, Stripe, PayPal, Plaid ACH and Pusher.",
+    "stack": [
+      "Next.js",
+      "NestJS",
+      "QuickBooks",
+      "Stripe",
+      "PayPal",
+      "Plaid",
+      "Pusher"
+    ],
+    "problem": "Field-services businesses juggled separate tools for CRM, scheduling, invoicing and accounting. The platform unifies them per tenant with real accounting and payment integrations.",
+    "built": [
+      "Multi-tenant CRM and scheduling with role-based access, backed by real-time updates over Pusher.",
+      "Invoicing and financial reporting synced to QuickBooks, with Stripe, PayPal and Plaid ACH payment rails.",
+      "End-to-end operations from lead to paid invoice, each tenant isolated.",
+      "The surface the AI agent and automation engine both plug into."
+    ],
+    "result": "A single platform runs a field-services business end to end - the product I work on daily as a core developer.",
+    "metrics": [
+      {
+        "value": "5+",
+        "label": "integrated services"
+      },
+      {
+        "value": "Multi-tenant",
+        "label": "architecture"
+      },
+      {
+        "value": "E2E",
+        "label": "CRM → invoicing"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "satellite-measure",
+    "title": "AI Property Measurements",
+    "tagline": "Satellite imagery · Greelogix",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "Satellite-imagery AI that automatically calculates lawn and lot square footage, with a credit-based purchase system, measurement history, and linking of measurements to property assets.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Imagery APIs",
+      "Geospatial math",
+      "Stripe"
+    ],
+    "problem": "Quoting outdoor jobs required a site visit with a tape measure. The client wanted accurate lawn and lot areas computed from satellite imagery at a desk.",
+    "built": [
+      "Automated square-footage calculation from satellite imagery, accurate in real-world units.",
+      "A credit-based purchase system so customers buy measurements as they need them.",
+      "Measurement history and linking of each measurement to a property asset.",
+      "A quoting-ready output that flows into the sales pipeline."
+    ],
+    "result": "Site measurement moved from a truck roll to minutes at a desk - and became part of the client's own sales demo.",
+    "metrics": [
+      {
+        "value": "Sat-based",
+        "label": "no site visit"
+      },
+      {
+        "value": "Credits",
+        "label": "purchase system"
+      },
+      {
+        "value": "Linked",
+        "label": "to property assets"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "hospital-iot",
+    "title": "Hospital Patient Monitoring",
+    "tagline": "AWS IoT telemetry · Greelogix",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A realtime dashboard streaming live ventilator telemetry over AWS IoT Core (MQTT), with alert thresholds and role-based access for medical staff.",
+    "stack": [
+      "React",
+      "AWS IoT Core",
+      "MQTT",
+      "WebSockets",
+      "Time-series charts"
+    ],
+    "problem": "Ventilator data lived on the devices, so staff learned about problems late. The hospital needed one trustworthy live view with alerts.",
+    "built": [
+      "Live ventilator telemetry ingested via AWS IoT Core over MQTT and streamed to the dashboard.",
+      "Threshold-based alerting with clear severity states for wall-screen scanning.",
+      "Role-based access so the right medical staff see the right wards.",
+      "Time-series views for spotting drift before it becomes an incident."
+    ],
+    "result": "One live screen replaced siloed device readouts; issues surface in seconds instead of on rounds.",
+    "metrics": [
+      {
+        "value": "MQTT",
+        "label": "live telemetry"
+      },
+      {
+        "value": "Alerts",
+        "label": "threshold-based"
+      },
+      {
+        "value": "RBAC",
+        "label": "medical staff"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "pet-park",
+    "title": "Pet Park Booking Platform",
+    "tagline": "Booking & events · Greelogix",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "An event-management and booking platform for a pet park - online booking and entry tracking for humans and pets, FCM notifications, and Paytaps and Apple Pay payments.",
+    "stack": [
+      "Laravel",
+      "Vue.js",
+      "FCM",
+      "Paytaps",
+      "Apple Pay"
+    ],
+    "problem": "The park managed bookings and gate entry by hand. They needed online booking, accurate entry tracking for both people and pets, and modern payment options.",
+    "built": [
+      "Online booking with entry tracking for humans and pets, and event management on top.",
+      "Payments through Tap Gateway / Paytaps with Apple Pay support.",
+      "FCM push notifications for booking confirmations and reminders.",
+      "An admin surface for running the day's events and entries."
+    ],
+    "result": "Bookings and gate entry moved online, with real payment options and push reminders - a smoother day for staff and visitors.",
+    "metrics": [
+      {
+        "value": "Human + pet",
+        "label": "entry tracking"
+      },
+      {
+        "value": "Apple Pay",
+        "label": "+ Paytaps"
+      },
+      {
+        "value": "FCM",
+        "label": "notifications"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "event-ticketing",
+    "title": "Event Ticketing & E-Invoicing",
+    "tagline": "ZATCA-compliant · client work",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A dynamic ticketing platform with ZATCA-compliant e-invoicing, Telr multi-currency payments, and QR-code scanning at the gate.",
+    "stack": [
+      "Laravel",
+      "Telr",
+      "ZATCA",
+      "QR scanning"
+    ],
+    "problem": "A regional events business needed compliant e-invoicing (ZATCA), multi-currency payments, and fast gate validation - not a generic ticketing tool.",
+    "built": [
+      "Dynamic ticket types and pricing with a smooth purchase flow.",
+      "ZATCA-compliant e-invoicing generated on purchase.",
+      "Telr multi-currency payment integration.",
+      "QR-code generation and gate scanning for validation."
+    ],
+    "result": "Compliant, multi-currency ticketing with real gate validation - tuned to the region's invoicing rules.",
+    "metrics": [
+      {
+        "value": "ZATCA",
+        "label": "e-invoicing"
+      },
+      {
+        "value": "Multi-ccy",
+        "label": "Telr payments"
+      },
+      {
+        "value": "QR",
+        "label": "gate scanning"
+      }
+    ],
+    "images": []
+  },
+  {
+    "slug": "real-estate-crm",
+    "title": "Real Estate CRM",
+    "tagline": "Laravel API + React · client work",
+    "type": "client",
+    "role": "Senior Full-Stack Developer",
+    "summary": "A CRM for real estate built on a Laravel API with a React front end - covering the property lifecycle, lead scoring, and sales-pipeline reporting.",
+    "stack": [
+      "Laravel",
+      "React",
+      "REST APIs",
+      "MySQL"
+    ],
+    "problem": "Agents tracked properties and leads across spreadsheets. They needed one system for the property lifecycle with real pipeline reporting.",
+    "built": [
+      "A Laravel API powering a React front end for the full property lifecycle.",
+      "Lead scoring to prioritise the pipeline.",
+      "Sales-pipeline reporting for managers.",
+      "Clean role separation between agents and admins."
+    ],
+    "result": "Property and lead management in one place, with the reporting managers actually needed.",
+    "metrics": [
+      {
+        "value": "Lifecycle",
+        "label": "property + leads"
+      },
+      {
+        "value": "Scored",
+        "label": "lead pipeline"
+      },
+      {
+        "value": "API-first",
+        "label": "Laravel + React"
+      }
+    ],
+    "images": []
+  }
+]

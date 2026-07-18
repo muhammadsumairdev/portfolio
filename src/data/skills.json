@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Languages",
+    "items": ["TypeScript", "JavaScript", "PHP", "SQL", "Bash"]
+  },
+  {
+    "label": "Front-End",
+    "items": ["React", "Next.js", "Vue.js", "Nuxt.js", "Inertia.js", "TailwindCSS", "Bootstrap", "jQuery", "Twig"]
+  },
+  {
+    "label": "Back-End",
+    "items": ["Node.js", "NestJS", "AdonisJS", "Laravel", "Spring Boot", "REST APIs", "WebSockets", "PHPUnit"]
+  },
+  {
+    "label": "Databases",
+    "items": ["MySQL", "PostgreSQL"]
+  },
+  {
+    "label": "Payments & Integrations",
+    "items": ["Stripe", "PayPal", "Plaid", "Telr", "Paytaps", "ZATCA", "QuickBooks", "OpenAI API", "FCM", "Pusher"]
+  },
+  {
+    "label": "DevOps & Cloud",
+    "items": ["AWS", "Docker", "Linux", "Git", "Vercel"]
+  }
+]

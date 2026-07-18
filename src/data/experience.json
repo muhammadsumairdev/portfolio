@@ -1,0 +1,30 @@
+[
+  {
+    "period": "07/2025 - Present",
+    "role": "Senior Full-Stack Developer",
+    "org": "Aitechspire",
+    "note": "Core developer on a multi-tenant SaaS business-management platform for the field-services industry - end-to-end operations from CRM and scheduling to invoicing and financial reporting. Built an AI voice & chat agent (OpenAI Realtime API) and a 70+ trigger automation engine.",
+    "stack": ["Next.js", "NestJS", "OpenAI API", "QuickBooks", "Stripe", "Plaid", "Pusher"]
+  },
+  {
+    "period": "04/2022 - 06/2025",
+    "role": "Senior Full-Stack Developer",
+    "org": "Greelogix",
+    "note": "Shipped production web apps across the JavaScript and Laravel stacks - including a pet-park booking platform with online booking and entry tracking for humans and pets, supporting Tap Gateway and Apple Pay, plus satellite-imagery property measurement and IoT dashboards.",
+    "stack": ["Laravel", "Vue.js", "React", "Node.js", "WebSockets", "AWS"]
+  },
+  {
+    "period": "01/2021 - 03/2022",
+    "role": "Senior Backend Developer",
+    "org": "Genius Mind Zone",
+    "note": "Led a six-member team building and maintaining a large-scale ERP platform for SMEs. Owned critical modules including Inventory, HRM, CRM, Accounting, and Payments.",
+    "stack": ["Laravel", "MySQL", "REST APIs", "Payments"]
+  },
+  {
+    "period": "03/2020 - 12/2020",
+    "role": "Senior Laravel / Vue.js Developer",
+    "org": "Financialsbook.com",
+    "note": "Managed four developers building web-based accounting and warehouse applications. Built a custom POS integrated with Zoho Books for a major Dubai-based optical retailer.",
+    "stack": ["Laravel", "Vue.js", "MySQL", "POS"]
+  }
+]
