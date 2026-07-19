@@ -1,35 +1,57 @@
 [
   {
+    "id": "stores",
+    "title": "Online stores & checkout",
+    "blurb": "Sell online with a fast, beautiful store and a checkout customers trust - so more browsers turn into buyers.",
+    "deliverables": [
+      "Product catalog & search",
+      "Cart & secure checkout",
+      "Stripe / PayPal payments",
+      "Orders & inventory"
+    ]
+  },
+  {
+    "id": "booking",
+    "title": "Booking & scheduling",
+    "blurb": "Let customers book themselves in under a minute, any time of day - no more phone tag or double-bookings.",
+    "deliverables": [
+      "Real-time availability",
+      "Simple booking flow",
+      "Reminders & notifications",
+      "Admin calendar & dashboard"
+    ]
+  },
+  {
+    "id": "invoicing",
+    "title": "Invoicing & payments",
+    "blurb": "Send professional invoices and get paid faster, with payments and accounting wired in from day one.",
+    "deliverables": [
+      "Branded invoices & PDFs",
+      "Stripe / PayPal / bank payments",
+      "QuickBooks sync",
+      "Dashboards & reporting"
+    ]
+  },
+  {
     "id": "ai",
-    "title": "AI integrations",
-    "blurb": "Voice agents, chat assistants, and LLM features that ship to production - not prototypes that die in a notebook.",
+    "title": "AI assistants",
+    "blurb": "Add a smart assistant that answers customers and handles tasks - by chat or voice - around the clock.",
     "deliverables": [
-      "Voice agents: telephony → STT → LLM → TTS",
-      "Chat assistants with streaming + tool calls",
-      "Function-calling into your existing APIs",
-      "Guardrails, evals, and human handoff"
+      "Chat & voice assistants",
+      "Answers from your own data",
+      "Books jobs & creates records",
+      "Hands off to a human when needed"
     ]
   },
   {
-    "id": "payments",
-    "title": "Payment systems",
-    "blurb": "Checkout flows, billing, and invoicing that users actually finish - with the edge cases handled.",
+    "id": "apps",
+    "title": "Custom web apps",
+    "blurb": "Whatever your business needs - dashboards, portals, internal tools - built to fit and built to last.",
     "deliverables": [
-      "Stripe integrations & checkout UX",
-      "Subscriptions, invoicing, dunning",
-      "Validated multi-step payment forms",
-      "Billing dashboards & reporting"
-    ]
-  },
-  {
-    "id": "saas",
-    "title": "SaaS development",
-    "blurb": "Full products from zero to deployed: frontend, backend, and everything operational in between.",
-    "deliverables": [
-      "React + TypeScript frontends",
-      "Node / Laravel APIs & data models",
-      "Realtime features over WebSockets",
-      "Admin panels, automations, analytics"
+      "Web apps & dashboards",
+      "Customer & admin portals",
+      "APIs & integrations",
+      "Realtime features"
     ]
   }
 ]

@@ -1,95 +1,139 @@
-import { Bot, Boxes, Check, CreditCard, GraduationCap } from "lucide-react";
-import { SITE, services, competencies, passions, education } from "@/data";
+import {
+  Bot,
+  CalendarCheck,
+  GraduationCap,
+  LayoutGrid,
+  MessagesSquare,
+  ReceiptText,
+  Rocket,
+  ShoppingBag,
+  Wrench,
+} from "lucide-react";
+import { SITE, services, education } from "@/data";
 import { Reveal, SectionHead, usePageMeta } from "@/lib/ui";
 
-const ICONS = { ai: Bot, payments: CreditCard, saas: Boxes } as const;
+const SERVICE_ICONS: Record<string, typeof Bot> = {
+  stores: ShoppingBag,
+  booking: CalendarCheck,
+  invoicing: ReceiptText,
+  ai: Bot,
+  apps: LayoutGrid,
+};
+
+const STEPS = [
+  {
+    icon: MessagesSquare,
+    title: "1 · We talk it through",
+    body: "You tell me what you need. I ask the right questions and come back with a clear plan, timeline, and price - no jargon.",
+  },
+  {
+    icon: Wrench,
+    title: "2 · I build it in the open",
+    body: "I share progress as I go, so you always know where things stand. You see it working, not just hear about it.",
+  },
+  {
+    icon: Rocket,
+    title: "3 · We launch & I stick around",
+    body: "We go live together, and I'm here afterwards to fix, tweak, and improve as your business grows.",
+  },
+];
 
 export default function About() {
   usePageMeta(
     `About - ${SITE.name}`,
-    "Senior full-stack developer: what I do, core competencies, and education.",
+    "A full-stack developer who builds web apps businesses rely on, from idea to launch.",
   );
 
   return (
     <div>
-      <SectionHead method="GET" path="/about" comment="who I am" title="About me" />
+      <SectionHead eyebrow="About" title="A developer who ships" intro={SITE.bio} />
 
       <Reveal>
-        <div className="space-y-4 text-mut leading-relaxed max-w-2xl">
-          <p>{SITE.bio}</p>
-          <p>{SITE.bioAlt}</p>
+        <div className="grid sm:grid-cols-[auto_1fr] gap-6 items-center bg-panel border border-line rounded-2xl p-6">
+          <img
+            src={SITE.avatar}
+            alt={SITE.name}
+            width={96}
+            height={96}
+            className="w-24 h-24 rounded-2xl object-cover border border-line"
+          />
+          <p className="text-mut leading-relaxed">{SITE.bioAlt}</p>
         </div>
       </Reveal>
 
-      <Reveal className="mt-12">
-        <h3 className="font-mono text-sm mb-5">
-          <span className="text-amber">##</span> <span className="text-blue">what I do</span>
-        </h3>
+      {/* how I work */}
+      <div className="mt-14">
+        <Reveal>
+          <h3 className="font-disp font-semibold text-2xl tracking-tight mb-6">How working together works</h3>
+        </Reveal>
         <div className="grid sm:grid-cols-3 gap-4">
-          {services.map((s) => {
-            const Icon = ICONS[s.id as keyof typeof ICONS] ?? Boxes;
-            return (
-              <div key={s.id} className="bg-panel border border-line rounded-xl p-5">
-                <Icon size={20} className="text-blue mb-4" />
-                <h4 className="font-disp font-semibold text-lg tracking-tight mb-2">{s.title}</h4>
-                <p className="text-sm text-mut leading-relaxed">{s.blurb}</p>
+          {STEPS.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.08}>
+              <div className="h-full bg-panel border border-line rounded-2xl p-6">
+                <div className="grid place-items-center size-11 rounded-xl bg-blue/10 text-blue mb-4">
+                  <s.icon size={20} />
+                </div>
+                <h4 className="font-medium mb-2">{s.title}</h4>
+                <p className="text-sm text-mut leading-relaxed">{s.body}</p>
               </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      {/* what I can build */}
+      <div className="mt-14">
+        <Reveal>
+          <h3 className="font-disp font-semibold text-2xl tracking-tight mb-2">What I can build for you</h3>
+          <p className="text-mut mb-6">From a first idea to a running product - here's where I help most.</p>
+        </Reveal>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {services.map((s, i) => {
+            const Icon = SERVICE_ICONS[s.id] ?? LayoutGrid;
+            return (
+              <Reveal key={s.id} delay={i * 0.05}>
+                <div className="h-full bg-panel border border-line rounded-2xl p-6 hover:border-blue/40 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="grid place-items-center size-10 rounded-xl bg-amber/12 text-amber">
+                      <Icon size={19} />
+                    </div>
+                    <h4 className="font-disp font-semibold text-lg tracking-tight">{s.title}</h4>
+                  </div>
+                  <p className="text-sm text-mut leading-relaxed mb-4">{s.blurb}</p>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {s.deliverables.map((d) => (
+                      <li key={d} className="text-xs text-mut bg-base border border-line rounded-full px-2.5 py-1">
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             );
           })}
         </div>
-      </Reveal>
+      </div>
 
-      <Reveal className="mt-12">
-        <h3 className="font-mono text-sm mb-5">
-          <span className="text-amber">##</span>{" "}
-          <span className="text-blue">core competencies</span>
-        </h3>
-        <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
-          {competencies.map((c) => (
-            <li key={c} className="flex gap-3 text-sm text-ink/90 leading-relaxed">
-              <Check size={16} className="text-emerald-400 shrink-0 mt-0.5" />
-              <span>{c}</span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-
-      <Reveal className="mt-12">
-        <h3 className="font-mono text-sm mb-5">
-          <span className="text-amber">##</span> <span className="text-blue">education</span>
-        </h3>
+      {/* education */}
+      <div className="mt-14">
+        <Reveal>
+          <h3 className="font-disp font-semibold text-2xl tracking-tight mb-6">Education</h3>
+        </Reveal>
         <div className="space-y-3">
-          {education.map((e) => (
-            <div
-              key={e.degree}
-              className="flex items-start gap-4 bg-panel border border-line rounded-xl p-4"
-            >
-              <GraduationCap size={18} className="text-amber shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <p className="font-medium">{e.degree}</p>
-                <p className="font-mono text-xs text-mut mt-0.5">{e.org}</p>
+          {education.map((e, i) => (
+            <Reveal key={e.degree} delay={i * 0.05}>
+              <div className="flex items-start gap-4 bg-panel border border-line rounded-2xl p-4">
+                <GraduationCap size={18} className="text-blue shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="font-medium">{e.degree}</p>
+                  <p className="text-sm text-mut mt-0.5">{e.org}</p>
+                </div>
+                <span className="text-sm text-mut whitespace-nowrap">{e.detail}</span>
               </div>
-              <span className="font-mono text-xs text-mut whitespace-nowrap">{e.detail}</span>
-            </div>
+            </Reveal>
           ))}
         </div>
-      </Reveal>
-
-      <Reveal className="mt-12">
-        <h3 className="font-mono text-sm mb-4">
-          <span className="text-amber">##</span> <span className="text-blue">passions</span>
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {passions.map((p) => (
-            <span
-              key={p}
-              className="font-mono text-xs text-mut border border-line rounded-full px-3 py-1.5"
-            >
-              {p}
-            </span>
-          ))}
-        </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

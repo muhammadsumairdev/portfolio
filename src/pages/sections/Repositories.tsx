@@ -10,15 +10,13 @@ function RepoCard({ repo }: { repo: Repo }) {
       href={repo.html_url}
       target="_blank"
       rel="noreferrer"
-      className="group bg-panel border border-line rounded-xl p-5 hover:border-mut/70 transition-colors flex flex-col"
+      className="group bg-panel border border-line rounded-2xl p-5 hover:border-blue/40 hover:shadow-lg hover:shadow-black/5 transition-all flex flex-col"
     >
-      <p className="font-mono text-sm text-blue group-hover:brightness-110 mb-2 break-all">
-        {repo.name}
-      </p>
+      <p className="font-medium text-blue group-hover:brightness-110 mb-2 break-words">{repo.name}</p>
       <p className="text-sm text-mut leading-relaxed flex-1 mb-4">
         {repo.description ?? "No description provided."}
       </p>
-      <div className="flex items-center gap-4 font-mono text-xs text-mut">
+      <div className="flex items-center gap-4 text-xs text-mut">
         {repo.language && (
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -45,7 +43,7 @@ function RepoCard({ repo }: { repo: Repo }) {
 
 function Skeleton() {
   return (
-    <div className="bg-panel border border-line rounded-xl p-5 animate-pulse">
+    <div className="bg-panel border border-line rounded-2xl p-5 animate-pulse">
       <div className="h-4 w-32 bg-line rounded mb-3" />
       <div className="h-3 w-full bg-line/70 rounded mb-2" />
       <div className="h-3 w-3/4 bg-line/70 rounded mb-5" />
@@ -55,10 +53,7 @@ function Skeleton() {
 }
 
 export default function Repositories() {
-  usePageMeta(
-    `Repositories - ${SITE.name}`,
-    "Public GitHub repositories, pulled live from the GitHub API.",
-  );
+  usePageMeta(`Code - ${SITE.name}`, "Open-source repositories, pulled live from GitHub.");
 
   const [repos, setRepos] = useState<Repo[] | null>(null);
   const [live, setLive] = useState(true);
@@ -78,28 +73,18 @@ export default function Repositories() {
   return (
     <div>
       <SectionHead
-        method="GET"
-        path="/repositories"
-        comment={
-          repos ? (live ? "live from api.github.com" : "cached snapshot") : "fetching…"
-        }
-        title="Repositories"
+        eyebrow="Code"
+        title="A peek under the hood"
+        intro="For the technically curious - some of my open-source projects, pulled live from GitHub. (No need to read these to hire me!)"
       />
 
       <Reveal>
-        <p className="text-mut text-sm mb-6">
-          Public repos from{" "}
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noreferrer"
-            className="text-blue hover:brightness-110"
-          >
+        <p className="text-sm text-mut mb-6">
+          From{" "}
+          <a href={SITE.github} target="_blank" rel="noreferrer" className="text-blue hover:brightness-110">
             @{SITE.githubUser}
           </a>
-          {repos && !live && (
-            <span className="text-mut/70"> · showing a saved snapshot (GitHub rate-limited).</span>
-          )}
+          {repos && !live && <span className="text-mut/70"> · showing a saved snapshot.</span>}
         </p>
       </Reveal>
 

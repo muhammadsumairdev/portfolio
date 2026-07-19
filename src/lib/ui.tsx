@@ -36,29 +36,6 @@ export function usePageMeta(title: string, description?: string) {
   }, [title, description]);
 }
 
-/* ---- terminal typing ---- */
-export function useTyped(text: string, enabled: boolean, cps = 45) {
-  const reduced = useReducedMotion();
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!enabled) return;
-    if (reduced) {
-      setN(text.length);
-      return;
-    }
-    let i = 0;
-    const id = setInterval(() => {
-      i += 1;
-      setN(i);
-      if (i >= text.length) clearInterval(id);
-    }, 1000 / cps);
-    return () => clearInterval(id);
-  }, [enabled, reduced, text, cps]);
-
-  return { typed: text.slice(0, n), done: n >= text.length };
-}
-
 /* ---- scroll reveal (once, y: 24, fade) ---- */
 export function Reveal({
   children,
@@ -82,26 +59,23 @@ export function Reveal({
   );
 }
 
-/* ---- API-route section label + heading ---- */
+/* ---- friendly section header: eyebrow + serif heading + optional intro ---- */
 export function SectionHead({
-  method,
-  path,
-  comment,
+  eyebrow,
   title,
+  intro,
 }: {
-  method: string;
-  path: string;
-  comment: string;
+  eyebrow: string;
   title: string;
+  intro?: string;
 }) {
   return (
-    <Reveal className="mb-12 md:mb-16">
-      <p className="font-mono text-sm mb-3">
-        <span className="text-amber">{method}</span>{" "}
-        <span className="text-blue">{path}</span>{" "}
-        <span className="text-mut">// {comment}</span>
-      </p>
-      <h2 className="font-disp font-semibold tracking-tight text-4xl md:text-5xl">{title}</h2>
+    <Reveal className="mb-10 md:mb-12">
+      <p className="text-xs font-semibold tracking-[0.16em] uppercase text-blue mb-3">{eyebrow}</p>
+      <h2 className="font-disp font-semibold tracking-tight text-[2rem] md:text-[2.75rem] leading-[1.08]">
+        {title}
+      </h2>
+      {intro && <p className="text-mut leading-relaxed max-w-2xl mt-4 text-lg">{intro}</p>}
     </Reveal>
   );
 }

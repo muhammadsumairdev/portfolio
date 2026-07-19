@@ -3,10 +3,7 @@ import { SITE, experience, education, skills, competencies } from "@/data";
 import { Reveal, SectionHead, usePageMeta } from "@/lib/ui";
 
 export default function Resume() {
-  usePageMeta(
-    `Resume - ${SITE.name}`,
-    "Experience, education and skills. Download or print as PDF.",
-  );
+  usePageMeta(`Résumé - ${SITE.name}`, "Experience, education and skills. Download or print as PDF.");
 
   const download = () => {
     if (SITE.cv) window.open(SITE.cv, "_blank");
@@ -16,63 +13,60 @@ export default function Resume() {
   return (
     <div>
       <div className="flex items-start justify-between gap-4 flex-wrap">
-        <SectionHead method="GET" path="/resume" comment="the short version" title="Résumé" />
+        <SectionHead eyebrow="Résumé" title="My background" />
         <button
           onClick={download}
-          className="no-print inline-flex items-center gap-2 font-mono text-sm bg-blue text-base font-medium rounded-md px-4 py-2.5 hover:brightness-110 transition shrink-0"
+          className="no-print inline-flex items-center gap-2 text-sm bg-blue text-[var(--color-onbrand)] font-medium rounded-full px-5 py-2.5 hover:brightness-110 transition shrink-0"
         >
           <Download size={15} /> {SITE.cv ? "Download PDF" : "Save as PDF"}
         </button>
       </div>
 
-      <div className="printable bg-panel/40 border border-line rounded-xl p-6 md:p-8">
+      <div className="printable bg-panel border border-line rounded-2xl p-6 md:p-8">
         {/* header */}
         <header className="pb-6 border-b border-line">
-          <h2 className="font-disp font-bold text-3xl tracking-tight print-ink">{SITE.name}</h2>
-          <p className="font-mono text-sm text-blue mt-1">{SITE.title}</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 font-mono text-xs text-mut">
+          <h2 className="font-disp font-semibold text-3xl tracking-tight print-ink">{SITE.name}</h2>
+          <p className="text-blue mt-1">{SITE.title}</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4 text-sm text-mut">
             <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-1.5 hover:text-ink">
-              <Mail size={12} /> {SITE.email}
+              <Mail size={13} /> {SITE.email}
             </a>
             <span className="inline-flex items-center gap-1.5">
-              <Phone size={12} /> {SITE.phone}
+              <Phone size={13} /> {SITE.phone}
             </span>
             <a href={SITE.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
-              <Github size={12} /> {SITE.githubUser}
+              <Github size={13} /> {SITE.githubUser}
             </a>
             <a href={SITE.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
-              <Linkedin size={12} /> sumair8683
+              <Linkedin size={13} /> sumair8683
             </a>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin size={12} /> {SITE.location}
+              <MapPin size={13} /> Pakistan
             </span>
           </div>
         </header>
 
         {/* summary */}
         <section className="py-6 border-b border-line">
-          <p className="text-sm text-mut print-ink leading-relaxed">{SITE.bio}</p>
+          <p className="text-mut print-ink leading-relaxed">{SITE.bio}</p>
         </section>
 
         {/* experience */}
         <section className="py-6 border-b border-line">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-amber mb-5">Experience</h3>
+          <h3 className="font-disp font-semibold text-xl tracking-tight mb-5">Experience</h3>
           <div className="space-y-6">
             {experience.map((e) => (
               <Reveal key={e.period}>
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
-                  <p className="font-semibold print-ink">
+                  <p className="font-medium print-ink">
                     {e.role} <span className="text-mut font-normal">· {e.org}</span>
                   </p>
-                  <p className="font-mono text-xs text-mut whitespace-nowrap">{e.period}</p>
+                  <p className="text-sm text-mut whitespace-nowrap">{e.period}</p>
                 </div>
                 <p className="text-sm text-mut print-ink leading-relaxed mt-1.5">{e.note}</p>
                 <div className="flex flex-wrap gap-1.5 mt-2.5">
                   {e.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="font-mono text-[11px] text-mut border border-line rounded px-1.5 py-0.5"
-                    >
+                    <span key={s} className="text-xs text-mut bg-base border border-line rounded-full px-2.5 py-0.5">
                       {s}
                     </span>
                   ))}
@@ -84,13 +78,11 @@ export default function Resume() {
 
         {/* skills */}
         <section className="py-6 border-b border-line">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-amber mb-4">Skills</h3>
+          <h3 className="font-disp font-semibold text-xl tracking-tight mb-4">Skills</h3>
           <div className="space-y-2.5">
             {skills.map((g) => (
               <p key={g.label} className="text-sm print-ink">
-                <span className="font-mono text-xs text-mut inline-block w-44 align-top">
-                  {g.label}
-                </span>
+                <span className="text-mut inline-block w-44 align-top font-medium">{g.label}</span>
                 <span className="text-mut">{g.items.join(" · ")}</span>
               </p>
             ))}
@@ -100,9 +92,7 @@ export default function Resume() {
         {/* competencies + education */}
         <section className="pt-6 grid sm:grid-cols-2 gap-8">
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-amber mb-4">
-              Core competencies
-            </h3>
+            <h3 className="font-disp font-semibold text-xl tracking-tight mb-4">What I'm good at</h3>
             <ul className="space-y-2">
               {competencies.slice(0, 6).map((c) => (
                 <li key={c} className="text-sm text-mut print-ink flex gap-2">
@@ -112,12 +102,12 @@ export default function Resume() {
             </ul>
           </div>
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-amber mb-4">Education</h3>
+            <h3 className="font-disp font-semibold text-xl tracking-tight mb-4">Education</h3>
             <ul className="space-y-3">
               {education.map((e) => (
                 <li key={e.degree} className="text-sm">
                   <p className="print-ink">{e.degree}</p>
-                  <p className="font-mono text-xs text-mut">
+                  <p className="text-mut">
                     {e.org} · {e.detail}
                   </p>
                 </li>

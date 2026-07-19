@@ -11,6 +11,7 @@ import Skills from "@/pages/sections/Skills";
 import Projects from "@/pages/sections/Projects";
 import Repositories from "@/pages/sections/Repositories";
 import Resume from "@/pages/sections/Resume";
+import Contact from "@/pages/sections/Contact";
 import CaseStudy from "@/pages/CaseStudy";
 import NotFound from "@/pages/NotFound";
 
@@ -70,9 +71,11 @@ export default function App() {
               <Route index element={<Navigate to="/explore/about" replace />} />
               <Route path="about" element={<About />} />
               <Route path="skills" element={<Skills />} />
-              <Route path="projects" element={<Projects />} />
+              <Route path="work" element={<Projects />} />
+              <Route path="projects" element={<Navigate to="/explore/work" replace />} />
               <Route path="repositories" element={<Repositories />} />
               <Route path="resume" element={<Resume />} />
+              <Route path="contact" element={<Contact />} />
             </Route>
             <Route path="/work/:slug" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />

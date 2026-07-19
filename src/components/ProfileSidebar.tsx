@@ -1,39 +1,47 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, FolderTree } from "lucide-react";
+import {
+  Briefcase,
+  ChevronDown,
+  Code2,
+  FileText,
+  Mail,
+  User,
+  Wrench,
+} from "lucide-react";
 import { SITE } from "@/data";
 import { EASE } from "@/lib/ui";
 import { SocialRow } from "./socials";
 
 export const SECTIONS = [
-  { slug: "about", label: "about" },
-  { slug: "skills", label: "skills" },
-  { slug: "projects", label: "projects" },
-  { slug: "repositories", label: "repositories" },
-  { slug: "resume", label: "resume" },
+  { slug: "about", label: "About", icon: User },
+  { slug: "skills", label: "Skills", icon: Wrench },
+  { slug: "work", label: "Work", icon: Briefcase },
+  { slug: "repositories", label: "Code", icon: Code2 },
+  { slug: "resume", label: "Résumé", icon: FileText },
+  { slug: "contact", label: "Contact", icon: Mail },
 ] as const;
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav className="flex flex-col gap-0.5" aria-label="Explorer sections">
-      {SECTIONS.map((s, i) => (
+    <nav className="flex flex-col gap-1" aria-label="Sections">
+      {SECTIONS.map((s) => (
         <NavLink
           key={s.slug}
           to={`/explore/${s.slug}`}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `group flex items-center gap-3 rounded-md px-3 py-2.5 font-mono text-sm transition-colors ${
-              isActive ? "bg-blue/10 text-ink" : "text-mut hover:text-ink hover:bg-panel"
+            `group flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] transition-colors ${
+              isActive
+                ? "bg-blue/10 text-ink font-medium"
+                : "text-mut hover:text-ink hover:bg-blue/5"
             }`
           }
         >
           {({ isActive }) => (
             <>
-              <span className={`w-5 ${isActive ? "text-amber" : "text-line group-hover:text-mut"}`}>
-                0{i + 1}
-              </span>
-              <span className={isActive ? "text-blue" : ""}>{isActive ? "›" : " "}</span>
+              <s.icon size={18} className={isActive ? "text-blue" : "text-mut group-hover:text-blue"} />
               <span>{s.label}</span>
             </>
           )}
@@ -45,27 +53,31 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 function ProfileCard() {
   return (
-    <Link to="/" className="block group">
-      <img
-        src={SITE.avatar}
-        alt={SITE.name}
-        width={72}
-        height={72}
-        className="w-[72px] h-[72px] rounded-xl border border-line object-cover mb-4"
-      />
-      <p className="font-disp font-semibold text-xl tracking-tight group-hover:text-blue transition-colors">
-        {SITE.name}
-      </p>
-      <p className="font-mono text-xs text-mut mt-1">{SITE.title}</p>
-      <p className="font-mono text-[11px] text-mut/80 mt-0.5">{SITE.location}</p>
-    </Link>
+    <div>
+      <Link to="/" className="inline-block group">
+        <img
+          src={SITE.avatar}
+          alt={SITE.name}
+          width={88}
+          height={88}
+          className="w-[88px] h-[88px] rounded-2xl border border-line object-cover shadow-sm mb-4"
+        />
+      </Link>
+      <p className="font-disp font-semibold text-2xl tracking-tight leading-tight">{SITE.name}</p>
+      <p className="text-sm text-mut mt-1">{SITE.title}</p>
+      <p className="text-xs text-mut/80 mt-1">{SITE.location}</p>
+      <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-mut border border-line rounded-full px-3 py-1.5">
+        <span className="relative inline-flex size-2 rounded-full bg-emerald-500 text-emerald-500 pulse-dot" />
+        Available for projects
+      </span>
+    </div>
   );
 }
 
 export default function ProfileSidebar() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const current = SECTIONS.find((s) => pathname.includes(s.slug))?.label ?? "explore";
+  const current = SECTIONS.find((s) => pathname.includes(s.slug))?.label ?? "Menu";
 
   useEffect(() => {
     setOpen(false);
@@ -81,34 +93,39 @@ export default function ProfileSidebar() {
   return (
     <>
       {/* desktop: sticky rail */}
-      <aside className="hidden md:flex flex-col gap-8 sticky top-24 h-fit">
+      <aside className="hidden md:flex flex-col gap-7 sticky top-24 h-fit">
         <ProfileCard />
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-mut/70 mb-2 px-3">
-            explorer
-          </p>
-          <NavList />
-        </div>
-        <div className="px-3">
-          <SocialRow />
-        </div>
+        <NavList />
+        <Link
+          to="/explore/contact"
+          className="inline-flex items-center justify-center gap-2 bg-blue text-[var(--color-onbrand)] font-medium rounded-xl px-4 py-3 hover:brightness-110 transition text-sm"
+        >
+          <Mail size={16} /> Get in touch
+        </Link>
+        <SocialRow />
       </aside>
 
-      {/* mobile: top bar + drawer */}
-      <div className="md:hidden sticky top-16 z-30 -mx-5 px-5 py-3 bg-base/85 backdrop-blur border-b border-line">
+      {/* mobile: labeled menu bar + dropdown */}
+      <div className="md:hidden sticky top-16 z-30 -mx-5 px-5 py-3 bg-base/90 backdrop-blur border-b border-line">
         <button
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="w-full flex items-center justify-between font-mono text-sm"
+          className="w-full flex items-center justify-between"
         >
-          <span className="flex items-center gap-2.5 text-ink">
-            <FolderTree size={16} className="text-blue" />
-            explorer / <span className="text-amber">{current}</span>
+          <span className="flex items-center gap-3">
+            <img
+              src={SITE.avatar}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-lg object-cover border border-line"
+            />
+            <span className="text-sm">
+              <span className="text-mut">Menu · </span>
+              <span className="font-medium text-ink">{current}</span>
+            </span>
           </span>
-          <ChevronDown
-            size={16}
-            className={`text-mut transition-transform ${open ? "rotate-180" : ""}`}
-          />
+          <ChevronDown size={18} className={`text-mut transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
         <AnimatePresence>
           {open && (
@@ -119,23 +136,10 @@ export default function ProfileSidebar() {
               transition={{ duration: 0.25, ease: EASE }}
               className="overflow-hidden"
             >
-              <div className="pt-3 pb-1 flex items-center gap-3">
-                <img
-                  src={SITE.avatar}
-                  alt={SITE.name}
-                  width={40}
-                  height={40}
-                  className="size-10 rounded-lg border border-line object-cover"
-                />
-                <div>
-                  <p className="font-disp font-semibold">{SITE.name}</p>
-                  <p className="font-mono text-[11px] text-mut">{SITE.title}</p>
-                </div>
-              </div>
-              <div className="py-3">
+              <div className="pt-3 pb-1">
                 <NavList onNavigate={() => setOpen(false)} />
               </div>
-              <div className="pb-2">
+              <div className="py-3">
                 <SocialRow />
               </div>
             </motion.div>

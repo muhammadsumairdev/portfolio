@@ -70,14 +70,19 @@ export const SITE = {
   name: "Muhammad Sumair",
   short: "Sumair",
   domain: "https://sumair.dev",
-  title: "Senior Full-Stack Developer",
-  subtitle: "Next.js · React · Node.js · NestJS · Laravel",
-  bio: "Senior developer focused on Next.js and React, with 6+ years shipping production applications across the JavaScript stack - React and Next.js front ends backed by Node.js and NestJS services.",
-  bioAlt: "Senior Full-Stack Developer with 6+ years building production web apps end to end - Laravel and Node.js / NestJS on the backend, Vue.js and React on the front end.",
+  title: "Full-Stack Web Developer",
+  // friendly, plain-language hero
+  heroHeadline: "I build web apps that grow your business.",
+  heroPitch:
+    "I'm Sumair - a full-stack developer with 6+ years turning ideas into online stores, booking systems, invoicing tools, and AI assistants. From the first sketch to launch, I handle the whole build so you don't have to.",
+  bio: "I'm a full-stack developer who has spent 6+ years building web apps that businesses rely on every day. I take a project from idea to launch - the parts your customers see and the systems that keep everything running behind the scenes.",
+  bioAlt:
+    "I've led builds for field-services software, online booking, e-commerce, invoicing, and AI assistants - working with founders and teams to ship products that actually get used.",
   avatar: "/avatar.webp",
   email: "sumair8683@gmail.com",
   phone: "0304-1044078",
-  location: "Pakistan",
+  whatsapp: "923041044078", // wa.me link + display
+  location: "Pakistan · works with clients worldwide",
   githubUser: "muhammadsumairdev",
   github: "https://github.com/muhammadsumairdev",
   linkedin: "https://www.linkedin.com/in/sumair8683",

@@ -5,7 +5,7 @@
     "tagline": "AI chat assistant",
     "type": "demo",
     "role": "Design + engineering",
-    "summary": "The UX layer of a modern AI product: word-by-word streaming, agentic tool-call steps, rich markdown with syntax-highlighted code - plus an optional bring-your-own-key mode that streams from a real model.",
+    "summary": "A polished AI assistant that answers in real time, shows its work step by step, and formats replies beautifully - the chat experience customers expect from a modern product.",
     "stack": [
       "React 18",
       "TypeScript",
@@ -65,10 +65,10 @@
   {
     "slug": "relay",
     "title": "Relay",
-    "tagline": "Keyboard-first CRM",
+    "tagline": "Customer & sales CRM",
     "type": "demo",
     "role": "Design + engineering",
-    "summary": "A fast, keyboard-first B2B CRM in the Linear / Attio family - ⌘K command palette at the core, drag-and-drop deal pipeline, dense data tables, and a live dashboard.",
+    "summary": "A fast, friendly CRM for tracking customers and deals - a searchable contact list, a drag-and-drop sales pipeline, and a dashboard that shows how the business is doing at a glance.",
     "stack": [
       "React 18",
       "TypeScript",
@@ -128,10 +128,10 @@
   {
     "slug": "oakline",
     "title": "Oakline",
-    "tagline": "Furniture storefront",
+    "tagline": "Online furniture store",
     "type": "demo",
     "role": "Design + engineering",
-    "summary": "A premium furniture storefront built as a digital showroom - URL-synced filters, a texture-swatch material strip, a slide-over cart, and a 3-step checkout styled like Stripe Elements.",
+    "summary": "A premium online store where customers browse, filter, and check out smoothly - from beautiful product pages to a card-payment checkout that feels safe and simple.",
     "stack": [
       "React 18",
       "TypeScript",
@@ -195,10 +195,10 @@
   {
     "slug": "trimly",
     "title": "Trimly",
-    "tagline": "Two-sided booking SaaS",
+    "tagline": "Online booking for a barbershop",
     "type": "demo",
     "role": "Design + engineering",
-    "summary": "A two-sided booking product: a public site where clients book a cut in under a minute, and an admin dashboard where the shop runs its day - powered by a real slot-generation engine.",
+    "summary": "A booking site where clients pick a service, time, and stylist in under a minute - plus an admin dashboard where the shop runs its day.",
     "stack": [
       "React 18",
       "TypeScript",
@@ -259,7 +259,7 @@
     "tagline": "Invoicing & billing",
     "type": "demo",
     "role": "Design + engineering",
-    "summary": "A crisp fintech invoicing tool: a two-pane editor where the document updates keystroke-by-keystroke, statuses with computed overdue, and a print stylesheet that turns the browser into a PDF generator.",
+    "summary": "An invoicing tool that builds a clean, professional invoice as you type and prints a perfect PDF - with a dashboard tracking who's paid and who's overdue.",
     "stack": [
       "React 18",
       "TypeScript",
@@ -317,10 +317,10 @@
   {
     "slug": "voice-agent",
     "title": "AI Voice & Chat Agent",
-    "tagline": "Field-services SaaS · Aitechspire",
+    "tagline": "AI phone & chat assistant · Aitechspire",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A production voice and text agent (OpenAI Realtime API) that talks to callers in natural language and autonomously creates customers, generates invoices and estimates, and schedules visits through tool calling.",
+    "summary": "A voice and chat assistant that answers customer calls and messages, then books jobs, creates customers, and sends invoices on its own - so no enquiry is ever missed.",
     "stack": [
       "Next.js",
       "NestJS",
@@ -355,10 +355,10 @@
   {
     "slug": "automation-engine",
     "title": "Sequence Automation Engine",
-    "tagline": "70+ triggers · Aitechspire",
+    "tagline": "Marketing automation · Aitechspire",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A multi-step automation engine with 70+ trigger events driving SMS, email and push notifications, tagging, and chained automations with delayed execution - the customer-lifecycle backbone of the platform.",
+    "summary": "An automation system that sends the right text, email, or notification at the right moment - follow-ups, reminders, and win-backs that run themselves across the whole customer base.",
     "stack": [
       "NestJS",
       "Queues",
@@ -392,10 +392,10 @@
   {
     "slug": "saas-platform",
     "title": "Business Management SaaS",
-    "tagline": "Multi-tenant platform · Aitechspire",
+    "tagline": "Business management platform · Aitechspire",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A multi-tenant business-management platform for the field-services industry - CRM, scheduling, invoicing and financial reporting - integrating QuickBooks, Stripe, PayPal, Plaid ACH and Pusher.",
+    "summary": "An all-in-one platform that runs a service business end to end - customers, scheduling, invoicing, and reporting - with payments and accounting built in.",
     "stack": [
       "Next.js",
       "NestJS",
@@ -432,10 +432,10 @@
   {
     "slug": "satellite-measure",
     "title": "AI Property Measurements",
-    "tagline": "Satellite imagery · Greelogix",
+    "tagline": "Instant property measurements · Greelogix",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "Satellite-imagery AI that automatically calculates lawn and lot square footage, with a credit-based purchase system, measurement history, and linking of measurements to property assets.",
+    "summary": "A tool that measures a lawn or lot straight from satellite images, so quotes go out in minutes instead of after a site visit.",
     "stack": [
       "React",
       "Node.js",
@@ -470,10 +470,10 @@
   {
     "slug": "hospital-iot",
     "title": "Hospital Patient Monitoring",
-    "tagline": "AWS IoT telemetry · Greelogix",
+    "tagline": "Live hospital monitoring · Greelogix",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A realtime dashboard streaming live ventilator telemetry over AWS IoT Core (MQTT), with alert thresholds and role-based access for medical staff.",
+    "summary": "A live dashboard that streams readings from hospital devices onto one screen, with instant alerts so staff spot problems in seconds.",
     "stack": [
       "React",
       "AWS IoT Core",
@@ -511,7 +511,7 @@
     "tagline": "Booking & events · Greelogix",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "An event-management and booking platform for a pet park - online booking and entry tracking for humans and pets, FCM notifications, and Paytaps and Apple Pay payments.",
+    "summary": "A booking and entry platform for a pet park - online reservations, easy check-in for people and pets, reminders, and card payments.",
     "stack": [
       "Laravel",
       "Vue.js",
@@ -546,10 +546,10 @@
   {
     "slug": "event-ticketing",
     "title": "Event Ticketing & E-Invoicing",
-    "tagline": "ZATCA-compliant · client work",
+    "tagline": "Event ticketing & invoicing",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A dynamic ticketing platform with ZATCA-compliant e-invoicing, Telr multi-currency payments, and QR-code scanning at the gate.",
+    "summary": "A ticketing platform with tax-compliant invoices, multi-currency payments, and quick QR check-in at the gate.",
     "stack": [
       "Laravel",
       "Telr",
@@ -583,10 +583,10 @@
   {
     "slug": "real-estate-crm",
     "title": "Real Estate CRM",
-    "tagline": "Laravel API + React · client work",
+    "tagline": "Real estate CRM",
     "type": "client",
     "role": "Senior Full-Stack Developer",
-    "summary": "A CRM for real estate built on a Laravel API with a React front end - covering the property lifecycle, lead scoring, and sales-pipeline reporting.",
+    "summary": "A CRM for estate agents that tracks properties and leads from first enquiry to closed sale, with clear pipeline reporting.",
     "stack": [
       "Laravel",
       "React",

@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ExternalLink, Lock } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SITE, demos, clientWork, type Project } from "@/data";
 import { Reveal, SectionHead, usePageMeta } from "@/lib/ui";
 
-function TechTags({ items, max = 5 }: { items: string[]; max?: number }) {
+function BuiltWith({ items, max = 5 }: { items: string[]; max?: number }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.slice(0, max).map((s) => (
-        <li key={s} className="font-mono text-[11px] text-mut border border-line rounded px-2 py-0.5">
+        <li key={s} className="text-xs text-mut bg-base border border-line rounded-full px-2.5 py-1">
           {s}
         </li>
       ))}
@@ -18,7 +18,7 @@ function TechTags({ items, max = 5 }: { items: string[]; max?: number }) {
 function DemoCard({ project }: { project: Project }) {
   const hero = project.images[0];
   return (
-    <div className="group bg-panel border border-line rounded-xl overflow-hidden hover:border-mut/70 transition-colors flex flex-col">
+    <div className="group bg-panel border border-line rounded-2xl overflow-hidden hover:border-blue/40 hover:shadow-lg hover:shadow-black/5 transition-all flex flex-col">
       <Link to={`/work/${project.slug}`} className="block overflow-hidden border-b border-line">
         {hero && (
           <img
@@ -31,13 +31,14 @@ function DemoCard({ project }: { project: Project }) {
         )}
       </Link>
       <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-baseline justify-between gap-3 mb-2">
+        <div className="flex items-center gap-2 mb-2">
           <h4 className="font-disp font-semibold text-xl tracking-tight">{project.title}</h4>
-          <span className="font-mono text-[11px] text-mut whitespace-nowrap">{project.tagline}</span>
+          <span className="text-xs text-blue bg-blue/10 rounded-full px-2 py-0.5">Live demo</span>
         </div>
+        <p className="text-xs text-mut mb-3">{project.tagline}</p>
         <p className="text-sm text-mut leading-relaxed mb-4 flex-1">{project.summary}</p>
-        <TechTags items={project.stack} />
-        <div className="flex items-center gap-4 mt-4 pt-4 border-t border-line font-mono text-xs">
+        <BuiltWith items={project.stack} />
+        <div className="flex items-center gap-4 mt-4 pt-4 border-t border-line text-sm font-medium">
           {project.live && (
             <a
               href={project.live}
@@ -45,14 +46,14 @@ function DemoCard({ project }: { project: Project }) {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-blue hover:brightness-110"
             >
-              <ExternalLink size={13} /> visit now
+              <ExternalLink size={15} /> Try it live
             </a>
           )}
           <Link
             to={`/work/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-mut hover:text-ink"
           >
-            case study <ArrowUpRight size={13} />
+            Read more <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
@@ -64,40 +65,35 @@ function ClientCard({ project }: { project: Project }) {
   return (
     <Link
       to={`/work/${project.slug}`}
-      className="group bg-panel border border-line rounded-xl p-5 hover:border-mut/70 transition-colors flex flex-col"
+      className="group bg-panel border border-line rounded-2xl p-5 hover:border-blue/40 hover:shadow-lg hover:shadow-black/5 transition-all flex flex-col"
     >
-      <div className="flex items-center gap-2 font-mono text-[11px] text-mut mb-3">
-        <Lock size={11} className="text-amber" /> {project.tagline}
-      </div>
+      <p className="text-xs text-mut mb-3">{project.tagline}</p>
       <h4 className="font-disp font-semibold text-lg tracking-tight mb-2 group-hover:text-blue transition-colors">
         {project.title}
       </h4>
       <p className="text-sm text-mut leading-relaxed mb-4 flex-1">{project.summary}</p>
-      <TechTags items={project.stack} max={4} />
+      <BuiltWith items={project.stack} max={4} />
     </Link>
   );
 }
 
 export default function Projects() {
   usePageMeta(
-    `Projects - ${SITE.name}`,
-    "Five live product demos plus selected production client work.",
+    `Work - ${SITE.name}`,
+    "Five live demos you can try, plus real production work built for clients.",
   );
 
   return (
     <div>
       <SectionHead
-        method="GET"
-        path="/projects"
-        comment="things I've shipped"
-        title="Projects"
+        eyebrow="Work"
+        title="Things I've built"
+        intro="Five demos you can click and try right now, plus a selection of real products I've built for clients and companies."
       />
 
       <Reveal>
-        <p className="font-mono text-sm mb-5">
-          <span className="text-amber">##</span> <span className="text-blue">live demos</span>{" "}
-          <span className="text-mut">// self-seeding, no sign-up wall</span>
-        </p>
+        <h3 className="font-disp font-semibold text-2xl tracking-tight mb-1">Try them yourself</h3>
+        <p className="text-mut mb-6">Fully working demos - no sign-up, just click and explore.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 gap-4 mb-14">
         {demos.map((p, i) => (
@@ -108,10 +104,8 @@ export default function Projects() {
       </div>
 
       <Reveal>
-        <p className="font-mono text-sm mb-5">
-          <span className="text-amber">##</span> <span className="text-blue">selected work</span>{" "}
-          <span className="text-mut">// production systems for clients</span>
-        </p>
+        <h3 className="font-disp font-semibold text-2xl tracking-tight mb-1">Built for clients</h3>
+        <p className="text-mut mb-6">Production systems running real businesses.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 gap-4">
         {clientWork.map((p, i) => (

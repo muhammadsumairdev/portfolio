@@ -1,23 +1,25 @@
 /**
- * Renders public/og.png (1200×630) from an inline SVG via @resvg/resvg-js.
- * Fetches static TTFs from the fontsource CDN; falls back to system fonts
- * if offline. Run: npm run og
+ * Renders public/og.png (1200×630) - a warm, client-friendly share card.
+ * Fetches static TTFs (Fraunces + Inter) and embeds the avatar. Run: npm run og
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
+import sharp from "sharp";
 
-const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "og.png");
+const root = dirname(fileURLToPath(import.meta.url));
+const out = join(root, "..", "public", "og.png");
 
 const FONTS = [
-  "https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.ttf",
-  "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/fonts/ttf/JetBrainsMono-Regular.ttf",
+  "https://cdn.jsdelivr.net/fontsource/fonts/fraunces@latest/latin-600-normal.ttf",
+  "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.ttf",
+  "https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.ttf",
 ];
 
 async function loadFonts() {
-  const dir = join(tmpdir(), "sumair-og-fonts");
+  const dir = join(tmpdir(), "sumair-og-fonts2");
   mkdirSync(dir, { recursive: true });
   try {
     return await Promise.all(
@@ -37,35 +39,40 @@ async function loadFonts() {
   }
 }
 
+// avatar → PNG data URI (resvg renders PNG, not WebP)
+const avatarPng = await sharp(join(root, "..", "public", "avatar.webp"))
+  .resize(220, 220)
+  .png()
+  .toBuffer();
+const avatar = `data:image/png;base64,${avatarPng.toString("base64")}`;
+
 const svg = `
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#0F1216"/>
-  <rect x="40" y="40" width="1120" height="550" rx="18" fill="#161A21" stroke="#232936" stroke-width="1.5"/>
-  <!-- terminal window dots -->
-  <circle cx="86" cy="92" r="7" fill="#2A3140"/>
-  <circle cx="112" cy="92" r="7" fill="#2A3140"/>
-  <circle cx="138" cy="92" r="7" fill="#2A3140"/>
-  <line x1="41" y1="128" x2="1159" y2="128" stroke="#232936" stroke-width="1.5"/>
+  <defs>
+    <clipPath id="av"><rect x="96" y="205" width="220" height="220" rx="40"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#FAF7F1"/>
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="#FFFFFF" stroke="#EBE5DA" stroke-width="1.5"/>
 
-  <text x="92" y="205" font-family="JetBrains Mono" font-size="26" fill="#8B9099">
-    <tspan fill="#82AAFF">muhammadsumairdev</tspan><tspan fill="#FFB454">@</tspan><tspan>dev</tspan><tspan>:</tspan><tspan fill="#FFB454">~</tspan><tspan>$ whoami</tspan>
-  </text>
+  <!-- accent bar -->
+  <rect x="40" y="40" width="1120" height="10" rx="5" fill="#0E8C7B"/>
 
-  <text x="92" y="312" font-family="Space Grotesk" font-weight="700" font-size="76" letter-spacing="-2" fill="#E8E6E0">Muhammad <tspan fill="none" stroke="#82AAFF" stroke-width="1.4">Sumair</tspan></text>
+  <image href="${avatar}" x="96" y="205" width="220" height="220" clip-path="url(#av)"/>
 
-  <text x="92" y="384" font-family="JetBrains Mono" font-size="28" fill="#8B9099">Senior Full-Stack Developer<tspan fill="#82AAFF">▊</tspan></text>
-  <text x="92" y="428" font-family="JetBrains Mono" font-size="26" fill="#8B9099"><tspan fill="#82AAFF">Next.js</tspan> · <tspan fill="#82AAFF">React</tspan> · <tspan fill="#FFB454">Node.js</tspan> · <tspan fill="#FFB454">NestJS</tspan> · <tspan fill="#82AAFF">Laravel</tspan></text>
+  <text x="360" y="250" font-family="Inter" font-weight="500" font-size="28" fill="#0E8C7B">Full-Stack Web Developer</text>
+  <text x="358" y="330" font-family="Fraunces" font-weight="600" font-size="66" fill="#292420">Muhammad Sumair</text>
+  <text x="360" y="392" font-family="Inter" font-weight="400" font-size="30" fill="#6F6A62">I build web apps that grow your business.</text>
 
-  <circle cx="104" cy="518" r="7" fill="#34D399"/>
-  <text x="126" y="527" font-family="JetBrains Mono" font-size="24" fill="#8B9099">Available for projects</text>
-  <text x="1108" y="527" text-anchor="end" font-family="JetBrains Mono" font-size="24" fill="#E8E6E0">sumair<tspan fill="#FFB454">.dev</tspan></text>
+  <circle cx="372" cy="470" r="7" fill="#10B981"/>
+  <text x="392" y="479" font-family="Inter" font-weight="500" font-size="24" fill="#6F6A62">Available for projects</text>
+  <text x="1104" y="479" text-anchor="end" font-family="Inter" font-weight="500" font-size="24" fill="#292420">sumair<tspan fill="#0E8C7B">.dev</tspan></text>
 </svg>`;
 
 const fontFiles = await loadFonts();
 const resvg = new Resvg(svg, {
   fitTo: { mode: "width", value: 1200 },
   font: fontFiles
-    ? { fontFiles, loadSystemFonts: false, defaultFontFamily: "Space Grotesk" }
+    ? { fontFiles, loadSystemFonts: false, defaultFontFamily: "Fraunces" }
     : { loadSystemFonts: true },
 });
 writeFileSync(out, resvg.render().asPng());
