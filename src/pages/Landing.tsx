@@ -134,7 +134,7 @@ export default function Landing() {
             <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-blue/15 via-amber/10 to-transparent blur-2xl" />
             <div className="relative w-fit rounded-[1.75rem] border border-line bg-panel p-2.5 shadow-xl shadow-black/5">
               <img
-                src={SITE.avatar}
+                src={SITE.avatarFlipped}
                 alt={SITE.name}
                 width={320}
                 height={320}
